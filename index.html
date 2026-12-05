@@ -25,6 +25,12 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 :root[data-theme="lavender"]{--bg:#130f1c;--card:#1c1629;--card-2:#241c36;--border:#3a2f55;--accent:#b79cff;--win:#dccfff}
 :root[data-theme="lime"]{--bg:#0f1305;--card:#181e0a;--card-2:#1f2810;--border:#34421a;--accent:#c6ff1a;--win:#e6ffa0}
 :root[data-theme="charcoal"]{--bg:#1c1b19;--card:#262522;--card-2:#2e2c29;--border:#46433e;--accent:#f2ede4;--win:#f2ede4;--text:#efe9dd}
+:root[data-theme="rose"]{--bg:#1a0f14;--card:#261820;--card-2:#2f1d27;--border:#4a2b3a;--accent:#ff5c9d;--win:#ffc2dc}
+:root[data-theme="ruby"]{--bg:#1a0d0e;--card:#261416;--card-2:#2f191b;--border:#4d2529;--accent:#ef4457;--win:#ffb3bb}
+:root[data-theme="emerald"]{--bg:#0b1510;--card:#12221a;--card-2:#172b21;--border:#234536;--accent:#34d17a;--win:#a9f0c8}
+:root[data-theme="sky"]{--bg:#0a141a;--card:#10222b;--card-2:#162b36;--border:#214456;--accent:#38bdf8;--win:#a5defc}
+:root[data-theme="indigo"]{--bg:#0e0e1f;--card:#171830;--card-2:#1e2040;--border:#333566;--accent:#7c83ff;--win:#c3c6ff}
+:root[data-theme="gold"]{--bg:#17140a;--card:#221d0e;--card-2:#2b2513;--border:#473d1d;--accent:#f5c518;--win:#fbe38a}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center}
 .app{width:100%;max-width:460px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:0 16px}
@@ -38,16 +44,16 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .swap .on{display:none}
 .solved .swap .on{display:inline}
 .solved .swap .off{display:none}
-.toolbar{display:flex;justify-content:center;padding:10px 0 6px}
+.toolbar{display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 0 6px}
 .dice{width:64px;height:64px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.5rem;display:grid;place-items:center;cursor:pointer;transition:transform .35s}
 .dice:hover{background:var(--card-2)}
 .dice.roll{transform:rotate(360deg)}
 .banner{min-height:3.2rem;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.45rem;font-weight:700;color:var(--win);margin:6px 0 10px}
 .banner[hidden]{display:flex;visibility:hidden}
 .clues{display:flex;flex-direction:column;gap:12px;flex:1;padding-bottom:16px}
-.clue-num{direction:ltr;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px 0;text-align:center;font-size:2.4rem;font-weight:700;letter-spacing:.5em;padding-left:.5em}
+.clue-num{direction:ltr;display:flex;justify-content:center;gap:.25em;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px 0;font-size:2.4rem;font-weight:700}
 .clue-hint{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px 22px;font-size:1.15rem;line-height:1.4}
-.pad{direction:ltr;position:sticky;bottom:0;background:linear-gradient(to bottom,transparent,var(--bg) 18%);padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,84px);grid-template-rows:auto auto auto;justify-content:center;gap:10px}
+.pad{direction:ltr;position:sticky;bottom:0;background:linear-gradient(to bottom,transparent,var(--bg) 18%);padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(var(--cols,3),minmax(56px,84px));grid-template-rows:auto auto auto;justify-content:center;gap:10px}
 .step{height:46px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:1rem}
 .step:active{background:var(--card-2)}
 .digit{height:84px;border-radius:20px;border:1px solid var(--border);background:var(--card-2);display:grid;place-items:center;font-size:2.6rem;font-weight:700}
@@ -69,6 +75,27 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .menu .tip button{width:auto;min-width:52px}
 .tip-bubble{background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:.8rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .tip:hover .tip-bubble,.tip:focus-within .tip-bubble,.tip.tip-show .tip-bubble{opacity:1}
+#muteBtn[aria-pressed="false"] .snd-off,#muteBtn[aria-pressed="true"] .snd-on{display:none}
+.dg{display:inline-block;text-align:center;min-width:1.5em;padding:.15em .25em;background:none;border:0;border-radius:14px;color:inherit;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:background .2s,opacity .2s}
+.dg[data-mark="1"]{text-decoration:line-through;text-decoration-thickness:.09em;opacity:.3}
+.dg[data-mark="2"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.dg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tool{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.15rem;display:grid;place-items:center;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tool[hidden]{display:none}
+.tool:hover{background:var(--card-2)}
+.tool:disabled{opacity:.4;cursor:default}
+.tool[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.tool:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--bg);font-size:.72rem;font-weight:700;display:grid;place-items:center}
+.share{align-self:center;margin:0 0 8px}
+.digit{touch-action:none}
+.digit.locked{border-color:var(--accent);color:var(--accent)}
+.kb .digit.sel{box-shadow:0 0 0 2px var(--accent)}
+.clue-hint.ok{border-color:var(--accent)}
+.clue-hint.ok::after{content:"\2713";float:inline-end;color:var(--accent);font-weight:700}
+.dg:not(button){cursor:text;-webkit-user-select:text;user-select:text}
+.timer{align-self:center;margin:2px 0 4px;padding:6px 18px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.timer.low{color:#ff6b6b;border-color:#ff6b6b;animation:beat 1s ease-in-out infinite}
 .menu .seg button{justify-content:center;font-size:1.4rem;padding:8px}
 .menu hr{border:0;border-top:1px solid var(--border);margin:8px 6px}
 .credit{text-align:center;color:var(--muted);font-size:.85rem;padding:4px 0 18px}
@@ -116,8 +143,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 [aria-pressed="true"] .switch::after{inset-inline-start:17px}
 .credits-text .heart{display:block;font-size:2.2em;margin:.2em 0;cursor:default}
 @media (prefers-reduced-motion:reduce){
-  .dice,.credits,.tip-bubble,.switch,.switch::after,.clue-hint{transition:none}
-  .heart,.credits-text .ico.win,.credits-text .ico.loss,.shake .digit{animation:none}
+  .dice,.credits,.tip-bubble,.switch,.switch::after,.clue-hint,.dg{transition:none}
+  .heart,.credits-text .ico.win,.credits-text .ico.loss,.shake .digit,.timer.low{animation:none}
   .credits.show .credits-text{animation:none;transform:translateY(40vh)}
   .credits.help .credits-text{position:relative;transform:none;padding-top:12vh;padding-bottom:12vh}
   .credits.help .credits-mask{overflow-y:auto}
@@ -137,18 +164,30 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
       <div class="swatches"><button class="swatch" id="themeBtn"><span class="dot" id="themeDot"></span><span id="themeName"></span><i class="fa-solid fa-arrows-rotate cycle"></i></button></div>
       <h2 data-i18n="language">Language</h2>
       <div class="swatches"><button class="swatch" id="langBtn" data-aria="langSwitch" aria-label="Switch to Arabic"><i class="fa-solid fa-language"></i><span id="langName"></span><i class="fa-solid fa-arrows-rotate cycle"></i></button></div>
+      <h2 data-i18n="diffMenu">Difficulty</h2>
+      <div class="swatches"><button class="swatch" id="diffBtn"><i class="fa-solid fa-gauge-high"></i><span id="diffName"></span><i class="fa-solid fa-arrows-rotate cycle"></i></button></div>
+      <h2 data-i18n="sound">Sound</h2>
+      <div class="seg tip"><button id="muteBtn" aria-pressed="false" aria-label="Mute sound"><span class="snd-on"><i class="fa-solid fa-volume-high"></i></span><span class="snd-off"><i class="fa-solid fa-volume-xmark"></i></span></button><span class="tip-bubble" id="muteTip" aria-hidden="true"></span></div>
       <h2 data-i18n="helpMenu">Help</h2>
-      <div class="seg tip"><button id="helpBtn" data-aria="helpHead" aria-label="How to play"><i class="fa-solid fa-circle-question"></i></button><span class="tip-bubble" aria-hidden="true" data-i18n="helpHead">How to play</span></div>
+      <div class="seg tip" id="helpRow"><button id="helpBtn" data-aria="helpHead" aria-label="How to play"><i class="fa-solid fa-circle-question"></i></button><span class="tip-bubble" aria-hidden="true" data-i18n="helpHead">How to play</span></div>
       <button id="lossBtn" aria-pressed="false"><i class="fa-solid fa-lock"></i> <span data-i18n="lossMode">Loss mode</span> <span class="switch" aria-hidden="true"></span></button>
+      <button id="notesBtn" aria-pressed="false"><i class="fa-solid fa-highlighter"></i> <span data-i18n="notesMode">Cross out and highlight</span> <span class="switch" aria-hidden="true"></span></button>
+      <div class="swatches" id="notesRow" hidden><button class="swatch" id="clearNotesBtn"><i class="fa-solid fa-eraser"></i><span data-i18n="clearNotes">Clear all notes</span></button></div>
+      <button id="timerBtn" aria-pressed="false"><i class="fa-solid fa-hourglass-half"></i> <span data-i18n="timerMode">Timer</span> <span class="switch" aria-hidden="true"></span></button>
+      <div class="swatches" id="timeRow" hidden><button class="swatch" id="timeBtn" data-aria="timeLabel" aria-label="Timer length"><i class="fa-solid fa-clock"></i><span id="timeVal"></span><i class="fa-solid fa-arrows-rotate cycle"></i></button></div>
+      <button id="checkBtn" aria-pressed="false"><i class="fa-solid fa-list-check"></i> <span data-i18n="checkMode">Clue check</span> <span class="switch" aria-hidden="true"></span></button>
       <hr>
+      <button id="statsBtn"><i class="fa-solid fa-chart-simple"></i> <span data-i18n="statsMenu">Stats</span></button>
       <button id="sampleBtn"><i class="fa-solid fa-rotate-left"></i> <span data-i18n="sample">Load sample puzzle</span></button>
       <button id="revealBtn"><i class="fa-solid fa-eye"></i> <span data-i18n="reveal">Reveal the code</span></button>
       <div class="note" id="note"></div>
     </div>
   </header>
 
-  <div class="toolbar"><button class="dice" id="diceBtn" aria-label="New random puzzle" data-aria="dice"><i class="fa-solid fa-dice-five"></i></button></div>
+  <div class="toolbar"><button class="tool" id="hintBtn" aria-label="Hint"><i class="fa-solid fa-lightbulb"></i><span class="badge" id="hintBadge"></span></button><button class="dice" id="diceBtn" aria-label="New random puzzle" data-aria="dice"><i class="fa-solid fa-dice-five"></i></button><button class="tool" id="dailyBtn" aria-pressed="false" aria-label="Daily puzzle" data-aria="dailyLabel"><i class="fa-solid fa-calendar-day"></i></button></div>
+  <div class="timer" id="timer" role="timer" hidden></div>
   <div class="banner" id="banner" role="status" hidden></div>
+  <button class="tool share" id="shareBtn" aria-label="Share result" data-aria="shareLabel" hidden><i class="fa-solid fa-share-nodes"></i></button>
 
   <main class="clues" id="clues"></main>
 
@@ -163,13 +202,16 @@ const HINTS = {
   "1,0": "One number is correct and well placed",
   "0,1": "One number is correct but wrong place",
   "0,2": "Two numbers are correct but wrongly placed",
-  "0,0": "Nothing is correct"
+  "0,0": "Nothing is correct",
+  "2,0": "Two numbers are correct and well placed",
+  "1,1": "One number is well placed and another is in the wrong place",
+  "0,3": "Three numbers are correct but wrongly placed"
 };
 
 // Returns [wellPlaced, wrongPlace] for a guess against a secret (handles repeated digits).
 function feedback(secret, guess){
   let well = 0; const sRest = [], gRest = [];
-  for (let i = 0; i < 3; i++){
+  for (let i = 0; i < secret.length; i++){
     if (secret[i] === guess[i]) well++;
     else { sRest.push(secret[i]); gRest.push(guess[i]); }
   }
@@ -181,66 +223,94 @@ function feedback(secret, guess){
   return [well, wrong];
 }
 const keyOf = f => f[0] + "," + f[1];
-const pad3 = n => String(n).padStart(3, "0");
-const ALL = Array.from({length: 1000}, (_, i) => pad3(i));
+const padN = (n, len) => String(n).padStart(len, "0");
+const POOLS = {};
+const poolFor = len => POOLS[len] || (POOLS[len] = Array.from({length: 10 ** len}, (_, i) => padN(i, len)));
 
-// Every candidate from 000 to 999 that satisfies all clues.
-function solve(clues, pool = ALL){
+// Every candidate code that satisfies all clues.
+function solve(clues, pool = poolFor(clues[0].num.length)){
   return pool.filter(c => clues.every(cl => keyOf(feedback(c, cl.num)) === cl.key));
 }
 
-function generatePuzzle(){
+// Difficulty: code length, number of clues, hints allowed, and which hint types may appear.
+const BASIC = ["1,0", "0,1", "0,2", "0,0"];
+const DIFFS = {
+  easy:   {len: 3, clues: 6, hints: 3, keys: BASIC},
+  normal: {len: 3, clues: 5, hints: 2, keys: BASIC},
+  hard:   {len: 4, clues: 6, hints: 2, keys: BASIC.concat(["2,0", "1,1", "0,3"])}
+};
+const DIFF_ORDER = ["easy", "normal", "hard"];
+
+// Small seeded random generator so the daily puzzle is identical for everyone.
+function seeded(str){
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Builds a puzzle whose clues leave exactly one possible code; regenerates until that holds.
+function generatePuzzle(diff = "normal", rng = Math.random){
+  const cfg = DIFFS[diff], all = poolFor(cfg.len), r = n => Math.floor(rng() * n);
   for (let attempt = 0; attempt < 5000; attempt++){
-    const secret = pad3(Math.floor(Math.random() * 1000));
-    const clues = []; let pool = ALL, ok = true;
-    for (let i = 0; i < 5 && ok; i++){
+    const secret = all[r(all.length)];
+    const clues = []; let pool = all, ok = true;
+    for (let i = 0; i < cfg.clues && ok; i++){
       let found = null;
       for (let t = 0; t < 300; t++){
-        const num = pad3(Math.floor(Math.random() * 1000));
+        const num = all[r(all.length)];
         if (clues.some(c => c.num === num)) continue;
         const key = keyOf(feedback(secret, num));
-        if (!HINTS[key]) continue;
+        if (!cfg.keys.includes(key)) continue;
         const next = pool.filter(c => keyOf(feedback(c, num)) === key);
-        if (next.length >= pool.length) continue;       // clue must narrow things down
-        if (i === 4 && next.length !== 1) continue;      // last clue must finish the job
+        if (next.length >= pool.length) continue;                 // every clue must narrow things down
+        if (i === cfg.clues - 1 && next.length !== 1) continue;   // the last clue must finish the job
         found = {num, key, next}; break;
       }
       if (!found) ok = false;
       else { clues.push({num: found.num, key: found.key}); pool = found.next; }
     }
-    if (ok && solve(clues).length === 1) return {secret, clues};
+    if (ok && solve(clues).length === 1) return {secret, clues, diff};
   }
   return samplePuzzle();
 }
 
 function samplePuzzle(){
-  return {secret: "742", clues: [
+  return {secret: "742", diff: "normal", sample: true, clues: [
     {num: "769", key: "1,0"}, {num: "593", key: "0,0"}, {num: "425", key: "0,2"},
     {num: "370", key: "0,1"}, {num: "218", key: "0,1"}
   ]};
 }
 
+const TIMES = [60, 120, 180, 300];   // selectable countdown lengths, in seconds
 const LANG_NAMES = {en: "English", ar: "العربية"};
-const THEMES = [["amber","#ffa63d"],["cobalt","#3d7bff"],["teal","#2dd4bf"],["coral","#ff7a5c"],["lavender","#b79cff"],["lime","#c6ff1a"],["charcoal","#f2ede4"]];
+const THEMES = [["amber","#ffa63d"],["cobalt","#3d7bff"],["teal","#2dd4bf"],["coral","#ff7a5c"],["lavender","#b79cff"],["lime","#c6ff1a"],["rose","#ff5c9d"],["ruby","#ef4457"],["emerald","#34d17a"],["sky","#38bdf8"],["indigo","#7c83ff"],["gold","#f5c518"],["charcoal","#f2ede4"]];
 const iso = c => "\u2066" + c + "\u2069";
 const I18N = {
-  en: {dedPre:"Dedicated with", dedBy:"by", dedTo:"to", dedGirl:"Noudjoud", dedSub:"the sweet girl", heart:"Show dedication", lossMode:"Loss mode", helpMenu:"Help", helpHead:"How to play", verLbl:"Version", byLbl:"Developed by", aboutDesc:"A Mastermind-style deduction puzzle. Use five clues to crack the secret 3-digit code.", help:[["The goal","Find the secret 3-digit code, from 000 to 999."],["The clues","Each clue is a 3-digit number with a hint. Use all five clues together to work out the code."],["Reading the hints","Well placed: a right digit in the right spot. Wrong place: a right digit in the wrong spot. Nothing is correct: none of its digits are in the code."],["Your guess","Tap the arrows to set each digit. They loop from 9 to 0. When your digits match the code, you win."],["Loss mode","Turn it on in Settings. A check button appears. Check a guess that shares no digit with the code and you lose."],["New puzzle","Tap the dice for a new random puzzle. Every puzzle has exactly one solution."]], submit:"Check", keep:"Not it yet, keep trying", winTitle:"Congratulations!", winLbl:"The code is", winSub:"Code cracked", lossTitle:"Game over", lossLbl:"The code was", lossSub:"Better luck next time", lossBanner:c => "Game over! The code was " + c + ".", langSwitch:"Switch to Arabic", devName:"Haitham Aouati", devBefore:"Developed with", devBy:"by", title:"Crack the Code", color:"Interface color", language:"Language", sample:"Load sample puzzle", reveal:"Reveal the code",
+  en: {dedPre:"Dedicated with", dedBy:"by", dedTo:"to", dedGirl:"Noudjoud", dedSub:"the sweet girl", heart:"Show dedication", lossMode:"Loss mode", diffMenu:"Difficulty", diffs:{easy:"Easy", normal:"Normal", hard:"Hard"}, hintAria:n => "Hint, " + n + " left", dailyLabel:"Daily puzzle", shareLabel:"Share result", copied:"Result copied", clearNotes:"Clear all notes", checkMode:"Clue check", statsMenu:"Stats", statsHead:"Statistics", statPlayed:"Played", statWins:"Wins", statRate:"Win rate", statStreak:"Current streak", statBest:"Best streak", statBestTime:"Best time", statMoves:"Moves", statTime:"Time", statHintsUsed:"Hints used", sound:"Sound", notesMode:"Cross out and highlight", timerMode:"Timer", timeLabel:"Timer length", timeUp:"Time is up", timeBanner:c => "Time is up! The code was " + c + ".", mute:"Mute sound", unmute:"Unmute sound", markOut:"crossed out", markMaybe:"possible", helpMenu:"Help", helpHead:"How to play", verLbl:"Version", byLbl:"Developed by", aboutDesc:"A Mastermind-style deduction puzzle. Use the clues to crack the secret code.", help:[["The goal","Find the secret code: 3 digits, or 4 on Hard."],["The clues","Each clue is a number with a hint. Use all the clues together to work out the code."],["Reading the hints","Well placed: a right digit in the right spot. Wrong place: a right digit in the wrong spot. Nothing is correct: none of its digits are in the code."],["Your guess","Tap the arrows to set each digit. They loop from 9 to 0. When your digits match the code, you win."],["Difficulty","Choose Easy, Normal or Hard in Settings. Easy gives six clues, Normal five, and Hard uses a 4-digit code with extra hint types."],["Hints","Tap the lightbulb to reveal one digit in its place. You get a few per puzzle, and with the timer on each one costs 15 seconds."],["Daily puzzle","Tap the calendar for today’s puzzle, the same for everyone. When you win, share your result."],["Shortcuts","On a keyboard, type 0 to 9 to fill the digits, use the left and right arrows to pick one, and up or down to change it. On a touch screen, swipe up or down on a digit, or hold an arrow."],["Clue check","Turn it on in Settings to see a tick on every clue that your current digits satisfy."],["Notes","Optional: turn on Cross out and highlight in Settings. Then tap a digit in a clue to cross it out, tap again to mark it as possible, and tap a third time to clear it."],["Timer","Optional: turn on the timer in Settings and choose its length. Solve the puzzle before it reaches zero, or it counts as a loss."],["Loss mode","Turn it on in Settings. A check button appears. Check a guess that shares no digit with the code and you lose."],["New puzzle","Tap the dice for a new random puzzle. Every puzzle has exactly one solution."]], submit:"Check", keep:"Not it yet, keep trying", winTitle:"Congratulations!", winLbl:"The code is", winSub:"Code cracked", lossTitle:"Game over", lossLbl:"The code was", lossSub:"Better luck next time", lossBanner:c => "Game over! The code was " + c + ".", langSwitch:"Switch to Arabic", devName:"Haitham Aouati", devBefore:"Developed with", devBy:"by", title:"Crack the Code", color:"Interface color", language:"Language", sample:"Load sample puzzle", reveal:"Reveal the code",
     dice:"New random puzzle", settings:"Settings",
     win:c => "Congratulations! Code is " + c + "!", code:c => "The code is " + c + ".",
     up:i => "Increase digit " + i, down:i => "Decrease digit " + i,
-    hints:{"1,0":HINTS["1,0"], "0,1":HINTS["0,1"], "0,2":HINTS["0,2"], "0,0":HINTS["0,0"]},
-    colors:{amber:"Amber", cobalt:"Cobalt blue", teal:"Teal mint", coral:"Coral terracotta", lavender:"Lavender lilac", lime:"Electric lime", charcoal:"Warm charcoal"}},
-  ar: {dedPre:"إهداء بكل", dedBy:"من طرف", dedTo:"إلى", dedGirl:"نجود", dedSub:"الفتاة الحلوة", heart:"إظهار الإهداء", lossMode:"وضع الخسارة", helpMenu:"المساعدة", helpHead:"طريقة اللعب", verLbl:"الإصدار", byLbl:"المطوّر", aboutDesc:"لعبة استنتاج على طريقة ماستر مايند. استعمل خمسة أدلة لفك الرمز السري المكوّن من ثلاثة أرقام.", help:[["الهدف","اعثر على الرمز السري المكوّن من ثلاثة أرقام، من 000 إلى 999."],["الأدلة","كل دليل هو رقم من ثلاثة أرقام مع تلميح. استعمل الأدلة الخمسة معًا لاستنتاج الرمز."],["قراءة التلميحات","في مكانه الصحيح: رقم صحيح في موضعه. في مكان خاطئ: رقم صحيح لكن في موضع آخر. لا شيء صحيح: لا يوجد أي من أرقامه في الرمز."],["تخمينك","اضغط على الأسهم لضبط كل رقم، وهي تدور من 9 إلى 0. عندما تطابق أرقامك الرمز تفوز."],["وضع الخسارة","فعّله من الإعدادات فيظهر زر تحقق. إذا تحققت من تخمين لا يشترك مع الرمز في أي رقم فإنك تخسر."],["لغز جديد","اضغط على النرد للحصول على لغز عشوائي جديد. لكل لغز حل واحد فقط."]], submit:"تحقق", keep:"ليس بعد، حاول مجددًا", winTitle:"تهانينا!", winLbl:"الرمز هو", winSub:"لقد فككت الشفرة", lossTitle:"انتهت اللعبة", lossLbl:"كان الرمز", lossSub:"حظ أوفر في المرة القادمة", lossBanner:c => "انتهت اللعبة! كان الرمز " + iso(c) + ".", langSwitch:"التبديل إلى الإنجليزية", devName:"هيثم عواطي", devBefore:"طور بكل", devBy:"من طرف", title:"فك الشفرة", color:"لون الواجهة", language:"اللغة", sample:"تحميل اللغز التجريبي", reveal:"كشف الرمز",
+    hints:HINTS,
+    colors:{amber:"Amber", cobalt:"Cobalt blue", teal:"Teal mint", coral:"Coral terracotta", lavender:"Lavender lilac", lime:"Electric lime", charcoal:"Warm charcoal", rose:"Rose pink", ruby:"Ruby red", emerald:"Emerald green", sky:"Sky cyan", indigo:"Indigo violet", gold:"Sunny gold"}},
+  ar: {dedPre:"إهداء بكل", dedBy:"من طرف", dedTo:"إلى", dedGirl:"نجود", dedSub:"الفتاة الحلوة", heart:"إظهار الإهداء", lossMode:"وضع الخسارة", diffMenu:"الصعوبة", diffs:{easy:"سهل", normal:"عادي", hard:"صعب"}, hintAria:n => "تلميح، المتبقي " + n, dailyLabel:"لغز اليوم", shareLabel:"مشاركة النتيجة", copied:"تم نسخ النتيجة", clearNotes:"مسح كل الملاحظات", checkMode:"فحص الأدلة", statsMenu:"الإحصائيات", statsHead:"الإحصائيات", statPlayed:"عدد الألعاب", statWins:"الانتصارات", statRate:"نسبة الفوز", statStreak:"السلسلة الحالية", statBest:"أفضل سلسلة", statBestTime:"أفضل وقت", statMoves:"الحركات", statTime:"الوقت", statHintsUsed:"التلميحات المستعملة", sound:"الصوت", notesMode:"الشطب والتمييز", timerMode:"المؤقت", timeLabel:"مدة المؤقت", timeUp:"انتهى الوقت", timeBanner:c => "انتهى الوقت! كان الرمز " + iso(c) + ".", mute:"كتم الصوت", unmute:"تشغيل الصوت", markOut:"مشطوب", markMaybe:"محتمل", helpMenu:"المساعدة", helpHead:"طريقة اللعب", verLbl:"الإصدار", byLbl:"المطوّر", aboutDesc:"لعبة استنتاج على طريقة ماستر مايند. استعمل الأدلة لفك الرمز السري.", help:[["الهدف","اعثر على الرمز السري: ثلاثة أرقام، أو أربعة في المستوى الصعب."],["الأدلة","كل دليل هو رقم مع تلميح. استعمل الأدلة كلها معًا لاستنتاج الرمز."],["قراءة التلميحات","في مكانه الصحيح: رقم صحيح في موضعه. في مكان خاطئ: رقم صحيح لكن في موضع آخر. لا شيء صحيح: لا يوجد أي من أرقامه في الرمز."],["تخمينك","اضغط على الأسهم لضبط كل رقم، وهي تدور من 9 إلى 0. عندما تطابق أرقامك الرمز تفوز."],["الصعوبة","اختر سهل أو عادي أو صعب من الإعدادات. السهل يعطي ستة أدلة، والعادي خمسة، والصعب رمزًا من أربعة أرقام مع أنواع تلميحات إضافية."],["التلميحات","اضغط على المصباح لكشف رقم واحد في مكانه. لديك عدد قليل منها في كل لغز، ومع المؤقت يكلف كل تلميح 15 ثانية."],["لغز اليوم","اضغط على التقويم للحصول على لغز اليوم، وهو نفسه للجميع. وعند الفوز شارك نتيجتك."],["الاختصارات","على لوحة المفاتيح اكتب الأرقام من 0 إلى 9 لملء الخانات، واستعمل السهمين الأيمن والأيسر للتنقل، والأعلى والأسفل للتغيير. على شاشة اللمس اسحب لأعلى أو لأسفل على رقم، أو اضغط مطولًا على سهم."],["فحص الأدلة","فعّله من الإعدادات لتظهر علامة صح على كل دليل تحققه أرقامك الحالية."],["الملاحظات","اختياري: فعّل الشطب والتمييز من الإعدادات. ثم اضغط على رقم في دليل لشطبه، واضغط مرة ثانية لتمييزه كاحتمال، ومرة ثالثة لإلغاء ذلك."],["المؤقت","اختياري: فعّل المؤقت من الإعدادات واختر مدته. حل اللغز قبل أن يصل إلى الصفر وإلا يُحسب ذلك خسارة."],["وضع الخسارة","فعّله من الإعدادات فيظهر زر تحقق. إذا تحققت من تخمين لا يشترك مع الرمز في أي رقم فإنك تخسر."],["لغز جديد","اضغط على النرد للحصول على لغز عشوائي جديد. لكل لغز حل واحد فقط."]], submit:"تحقق", keep:"ليس بعد، حاول مجددًا", winTitle:"تهانينا!", winLbl:"الرمز هو", winSub:"لقد فككت الشفرة", lossTitle:"انتهت اللعبة", lossLbl:"كان الرمز", lossSub:"حظ أوفر في المرة القادمة", lossBanner:c => "انتهت اللعبة! كان الرمز " + iso(c) + ".", langSwitch:"التبديل إلى الإنجليزية", devName:"هيثم عواطي", devBefore:"طور بكل", devBy:"من طرف", title:"فك الشفرة", color:"لون الواجهة", language:"اللغة", sample:"تحميل اللغز التجريبي", reveal:"كشف الرمز",
     dice:"لغز عشوائي جديد", settings:"الإعدادات",
     win:c => "تهانينا! الرمز هو " + iso(c) + "!", code:c => "الرمز هو " + iso(c) + ".",
     up:i => "زيادة الرقم " + i, down:i => "إنقاص الرقم " + i,
-    hints:{"1,0":"رقم واحد صحيح وفي مكانه الصحيح", "0,1":"رقم واحد صحيح لكن في مكان خاطئ", "0,2":"رقمان صحيحان لكن في مكانين خاطئين", "0,0":"لا شيء صحيح"},
-    colors:{amber:"كهرماني", cobalt:"أزرق كوبالتي", teal:"تركوازي نعناعي", coral:"مرجاني", lavender:"لافندر", lime:"ليموني ساطع", charcoal:"فحمي دافئ"}}
+    hints:{"1,0":"رقم واحد صحيح وفي مكانه الصحيح", "0,1":"رقم واحد صحيح لكن في مكان خاطئ", "0,2":"رقمان صحيحان لكن في مكانين خاطئين", "0,0":"لا شيء صحيح", "2,0":"رقمان صحيحان وفي مكانيهما الصحيح", "1,1":"رقم في مكانه الصحيح وآخر في مكان خاطئ", "0,3":"ثلاثة أرقام صحيحة لكن في أماكن خاطئة"},
+    colors:{amber:"كهرماني", cobalt:"أزرق كوبالتي", teal:"تركوازي نعناعي", coral:"مرجاني", lavender:"لافندر", lime:"ليموني ساطع", charcoal:"فحمي دافئ", rose:"وردي", ruby:"أحمر ياقوتي", emerald:"أخضر زمردي", sky:"سماوي", indigo:"بنفسجي نيلي", gold:"ذهبي"}}
 };
-let lang = "en", theme = "amber", lossOn = false;
-try { lang = localStorage.getItem("ctc-lang") || "en"; theme = localStorage.getItem("ctc-theme") || "amber"; lossOn = localStorage.getItem("ctc-loss") === "1"; } catch (e) {}
+let lang = "en", theme = "amber", lossOn = false, muted = false, notesOn = false, timerOn = false, timerSecs = 120, checkOn = false, diff = "normal";
+try { lang = localStorage.getItem("ctc-lang") || "en"; theme = localStorage.getItem("ctc-theme") || "amber"; lossOn = localStorage.getItem("ctc-loss") === "1"; muted = localStorage.getItem("ctc-muted") === "1"; notesOn = localStorage.getItem("ctc-notes") === "1"; timerOn = localStorage.getItem("ctc-timer") === "1"; timerSecs = +localStorage.getItem("ctc-time") || 120; checkOn = localStorage.getItem("ctc-check") === "1"; diff = localStorage.getItem("ctc-diff") || "normal"; } catch (e) {}
 if (!I18N[lang]) lang = "en";
 if (!THEMES.some(t => t[0] === theme)) theme = "amber";
+if (!TIMES.includes(timerSecs)) timerSecs = 120;
+if (!DIFFS[diff]) diff = "normal";
 const T = () => I18N[lang];
 function save(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -267,11 +337,26 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
   document.querySelectorAll("[data-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.aria]));
   document.getElementById("langName").textContent = LANG_NAMES[lang];
-  document.getElementById("lossBtn").setAttribute("aria-pressed", String(lossOn));
+  document.getElementById("diffName").textContent = t.diffs[diff];
+  applyMute();
+  applyToggles();
   buildSwatches(); applyTheme(); renderClues(); buildPad(); update(); note.textContent = "";
 }
 document.getElementById("langBtn").addEventListener("click", () => {
   lang = lang === "en" ? "ar" : "en"; save("ctc-lang", lang); applyLang();
+});
+
+// Sound on/off (remembered). While muted, every sound helper returns early (see getCtx).
+function applyMute(){
+  const b = document.getElementById("muteBtn"), label = muted ? T().unmute : T().mute;
+  b.setAttribute("aria-pressed", String(muted)); b.setAttribute("aria-label", label);
+  document.getElementById("muteTip").textContent = label;
+}
+document.getElementById("muteBtn").addEventListener("click", () => {
+  muted = !muted; save("ctc-muted", muted ? "1" : "0");
+  if (muted && audioCtx) audioCtx.suspend();
+  applyMute();
+  if (!muted) playStepSound(1);
 });
 
 // Loss mode: when on, a Check button appears and a guess sharing no digit with the code is a loss.
@@ -279,6 +364,75 @@ document.getElementById("lossBtn").addEventListener("click", () => {
   lossOn = !lossOn; if (!lossOn) lost = false;
   save("ctc-loss", lossOn ? "1" : "0"); applyLang();
 });
+
+// Setting switches: state shown via aria-pressed; the timer length row only appears while the timer is on.
+function applyToggles(){
+  [["lossBtn", lossOn], ["notesBtn", notesOn], ["timerBtn", timerOn], ["checkBtn", checkOn]].forEach(([id, v]) => document.getElementById(id).setAttribute("aria-pressed", String(v)));
+  document.getElementById("timeRow").hidden = !timerOn;
+  document.getElementById("notesRow").hidden = !notesOn;
+  document.getElementById("timeVal").textContent = fmt(timerSecs);
+}
+document.getElementById("notesBtn").addEventListener("click", () => {
+  notesOn = !notesOn; save("ctc-notes", notesOn ? "1" : "0"); applyLang();
+});
+
+// Game clock: always measures solve time; with the optional timer on it also counts down.
+// Both pause while an overlay (help, about, dedication...) is open or the tab is hidden.
+let remaining = 0, elapsed = 0, tickId = null, lastTick = 0, lossReason = "";
+const fmt = sec => Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+const solvedNow = () => digits.join("") === puzzle.secret;
+const paused = () => document.hidden || creditsEl.classList.contains("show");
+function stopTimer(){ clearInterval(tickId); tickId = null; }
+function finishClock(){ if (tickId && !paused()) elapsed += performance.now() - lastTick; stopTimer(); }
+function drawTimer(){
+  const el = document.getElementById("timer"), sec = Math.max(0, Math.ceil(remaining / 1000));
+  el.textContent = fmt(sec); el.classList.toggle("low", remaining > 0 && sec <= 10);
+}
+function startTimer(reset = true){
+  stopTimer();
+  const el = document.getElementById("timer");
+  el.hidden = !timerOn; el.classList.remove("low");
+  if (lost || solvedNow()) return;
+  if (reset) elapsed = 0;
+  remaining = timerSecs * 1000; lastTick = performance.now();
+  if (timerOn) drawTimer();
+  tickId = setInterval(tickTimer, 250);
+}
+function tickTimer(){
+  const now = performance.now(), dt = now - lastTick; lastTick = now;
+  if (lost || solvedNow()){ stopTimer(); return; }
+  if (paused()) return;
+  elapsed += dt;
+  if (!timerOn) return;
+  remaining -= dt; drawTimer();
+  if (remaining <= 0){
+    stopTimer(); lossReason = "time"; lost = true; ended = true; recordResult(false);
+    update(); showCredits("loss", puzzle.secret, "time");
+  }
+}
+document.getElementById("timerBtn").addEventListener("click", () => {
+  timerOn = !timerOn; save("ctc-timer", timerOn ? "1" : "0"); applyToggles(); startTimer(false);
+});
+document.getElementById("timeBtn").addEventListener("click", () => {
+  timerSecs = TIMES[(TIMES.indexOf(timerSecs) + 1) % TIMES.length]; save("ctc-time", String(timerSecs)); applyToggles(); startTimer(false);
+});
+
+// Stats and streaks, kept in this browser. Daily puzzles only count the first time they are played.
+function loadStats(){
+  const base = {played: 0, wins: 0, streak: 0, best: 0, bestTime: 0, daily: {}};
+  try { return Object.assign(base, JSON.parse(localStorage.getItem("ctc-stats")) || {}); } catch (e) { return base; }
+}
+function recordResult(won){
+  if (puzzle.sample) return;
+  const st = loadStats();
+  if (puzzle.daily){ if (st.daily[puzzle.daily] !== undefined) return; st.daily[puzzle.daily] = won ? 1 : 0; }
+  st.played++;
+  if (won){
+    st.wins++; st.streak++; st.best = Math.max(st.best, st.streak);
+    const sec = Math.round(elapsed / 1000); if (!st.bestTime || sec < st.bestTime) st.bestTime = sec;
+  } else st.streak = 0;
+  save("ctc-stats", JSON.stringify(st));
+}
 
 // Rolling effect: clue digits scramble like a slot machine, then settle left to right.
 let rollTimer = null;
@@ -295,13 +449,13 @@ function rollClues(){
   rollTimer = setInterval(() => {
     const t = performance.now() - t0; let done = true;
     nums.forEach((n, i) => {
-      let s = "";
-      for (let j = 0; j < 3; j++){
-        if (t >= settle(i, j)) s += finals[i][j];
-        else { s += Math.floor(Math.random() * 10); done = false; }
+      const L = n.children.length;
+      for (let j = 0; j < L; j++){
+        const d = n.children[j];
+        if (t >= settle(i, j)){ if (d.textContent !== finals[i][j]) d.textContent = finals[i][j]; }
+        else { d.textContent = Math.floor(Math.random() * 10); done = false; }
       }
-      if (n.textContent !== s) n.textContent = s;
-      if (t >= settle(i, 2)) hints[i].style.opacity = "";
+      if (t >= settle(i, n.children.length - 1)) hints[i].style.opacity = "";
     });
     if (done) stopRoll();
   }, 60);
@@ -327,17 +481,21 @@ function popBgHeart(){
   ], {duration: 2200 + Math.random() * 1600, easing: "ease-in-out"}).onfinish = () => p.remove();
 }
 // kind: "dedication" (heart), "win" (trophy) or "loss" (skull); all share the same credits style.
-function showCredits(kind = "dedication", code = ""){
+function showCredits(kind = "dedication", code = "", reason = ""){
   const t = T();
   const span = (cls, txt) => '<span class="' + cls + '">' + txt + '</span>';
   const icon = (cls, fa) => '<span class="' + cls + '"><i class="fa-solid ' + fa + '"></i></span>';
   let html, ch = "\u2665";
   if (kind === "win"){
-    html = icon("ico win", "fa-lock-open") + span("nm", t.winTitle) + span("lbl", t.winLbl) + span("nm code", iso(code)) + span("sub", t.winSub);
+    html = icon("ico win", "fa-lock-open") + span("nm", t.winTitle) + span("lbl", t.winLbl) + span("nm code", iso(code)) + span("sub", t.winSub) + span("lbl", t.statMoves) + span("nm", moves) + span("lbl", t.statTime) + span("nm", fmt(Math.round(elapsed / 1000))) + (hintsUsed ? span("lbl", t.statHintsUsed) + span("nm", hintsUsed) : "");
     ch = "\u2605";
   } else if (kind === "loss"){
-    html = icon("ico loss", "fa-lock") + span("nm", t.lossTitle) + span("lbl", t.lossLbl) + span("nm code", iso(code)) + span("sub", t.lossSub);
+    html = icon("ico loss", "fa-lock") + span("nm", reason === "time" ? t.timeUp : t.lossTitle) + span("lbl", t.lossLbl) + span("nm code", iso(code)) + span("sub", t.lossSub);
     ch = "\u2715";
+  } else if (kind === "stats"){
+    const st = loadStats(), rate = st.played ? Math.round(100 * st.wins / st.played) + "%" : "-";
+    html = icon("ico", "fa-chart-simple") + span("nm", t.statsHead) + [[t.statPlayed, st.played], [t.statWins, st.wins], [t.statRate, rate], [t.statStreak, st.streak], [t.statBest, st.best], [t.statBestTime, st.bestTime ? fmt(st.bestTime) : "-"]].map(([l, v]) => span("lbl", l) + span("nm", v)).join("");
+    ch = "\u2726";
   } else if (kind === "about"){
     html = icon("ico", "fa-lock") + span("nm", t.title) + span("lbl", t.verLbl) + span("nm", "1.0.0") + span("sub", t.aboutDesc) + span("lbl", t.byLbl) + span("nm", t.devName) + span("sub", '<a href="https://github.com/haithamaouati" target="_blank" rel="noopener">github.com/haithamaouati</a>');
     ch = "\u2726";
@@ -351,7 +509,7 @@ function showCredits(kind = "dedication", code = ""){
   creditsText.innerHTML = html; bgChar = ch;
   creditsEl.classList.toggle("loss", kind === "loss");
   creditsEl.classList.toggle("help", kind === "help");
-  creditsText.style.animationDuration = kind === "help" ? "30s" : kind === "about" ? "13s" : "";
+  creditsText.style.animationDuration = kind === "help" ? "60s" : kind === "stats" ? "15s" : kind === "about" ? "13s" : kind === "win" ? "12s" : "";
   hideCredits(); void creditsEl.offsetWidth; creditsEl.inert = false; creditsEl.classList.add("show");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { if (kind !== "help") hideTimer = setTimeout(hideCredits, 4500); }
   else { for (let i = 0; i < 4; i++) popBgHeart(); bgTimer = setInterval(popBgHeart, 320); }
@@ -362,7 +520,7 @@ function submitGuess(){
   const g = digits.join("");
   if (lost || g === puzzle.secret) return;
   const fb = feedback(puzzle.secret, g);
-  if (fb[0] === 0 && fb[1] === 0){ lost = true; update(); showCredits("loss", puzzle.secret); return; }
+  if (fb[0] === 0 && fb[1] === 0){ finishClock(); lost = true; ended = true; recordResult(false); update(); showCredits("loss", puzzle.secret); return; }
   const st = document.getElementById("status");
   if (st){ st.textContent = T().keep; setTimeout(() => { if (st.isConnected) st.textContent = ""; }, 1800); }
   padEl.classList.add("shake"); setTimeout(() => padEl.classList.remove("shake"), 450);
@@ -372,7 +530,9 @@ creditsEl.addEventListener("click", hideCredits);
 
 // ---- Sound: everything is synthesized with Web Audio, no audio files ----
 let audioCtx;
+function buzz(p){ if (!muted && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
 function getCtx(){
+  if (muted) return null;   // mute switch: every sound helper bails out when there is no context
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
@@ -400,6 +560,7 @@ function noiseClick(ctx, at, freq, vol){
 }
 // Heart: a soft lub-dub followed by a small two-note chime.
 function playHeartSound(){
+  buzz([30, 60, 30]);
   const c = getCtx(); if (!c) return;
   tone(c, 0, 95, 0.18, "sine", 0.9, 45); tone(c, 0, 190, 0.12, "triangle", 0.25, 90);
   tone(c, 0.22, 80, 0.22, "sine", 0.7, 40); tone(c, 0.22, 160, 0.14, "triangle", 0.2, 80);
@@ -407,17 +568,20 @@ function playHeartSound(){
 }
 // Stepper: a short rising blip for up, a short falling blip for down.
 function playStepSound(dir){
+  buzz(8);
   const c = getCtx(); if (!c) return;
   tone(c, 0, dir > 0 ? 520 : 780, 0.12, "triangle", 0.18, dir > 0 ? 880 : 460);
 }
 // Dice: a quick rattle that slows down, then a soft landing thud.
 function playDiceSound(){
+  buzz(20);
   const c = getCtx(); if (!c) return;
   [0, 0.06, 0.13, 0.21, 0.30, 0.40].forEach((at, i) => noiseClick(c, at, 1500 + Math.random() * 1800, 0.9 - i * 0.08));
   tone(c, 0.42, 150, 0.12, "sine", 0.5, 70);
 }
 // Win: padlock unlocking (two clicks) and a rising chime. Loss: heavy lock clunk and a sad falling phrase.
 function playEndSound(kind){
+  buzz(kind === "win" ? [40, 60, 40, 60, 120] : [250]);
   const c = getCtx(); if (!c) return;
   if (kind === "win"){
     noiseClick(c, 0, 3200, 1.4); noiseClick(c, 0.14, 2200, 1.1);
@@ -458,85 +622,215 @@ const bannerEl = document.getElementById("banner");
 const padEl = document.getElementById("pad");
 const menu = document.getElementById("menu");
 const note = document.getElementById("note");
-let puzzle, digits = [0, 0, 0], lost = false;
+let puzzle, digits = [0, 0, 0], lost = false, marks = [], locked = [], ended = false, moves = 0, hintsUsed = 0, hintsLeft = 0, sel = 0, daily = false;
+const markLabel = (d, m) => d + (m ? ", " + (m === 1 ? T().markOut : T().markMaybe) : "");
 
 function renderClues(){
   stopRoll(); cluesEl.innerHTML = "";
-  puzzle.clues.forEach(c => {
-    const n = document.createElement("div"); n.className = "clue-num"; n.textContent = c.num;
+  puzzle.clues.forEach((c, i) => {
+    const n = document.createElement("div"); n.className = "clue-num";
+    [...c.num].forEach((d, j) => {
+      const b = document.createElement(notesOn ? "button" : "span"); b.className = "dg"; b.textContent = d;
+      if (notesOn){ b.type = "button"; b.dataset.mark = marks[i][j]; b.setAttribute("aria-label", markLabel(d, marks[i][j])); }
+      n.append(b);
+    });
     const h = document.createElement("div"); h.className = "clue-hint"; h.textContent = T().hints[c.key];
     cluesEl.append(n, h);
   });
 }
 
+let held = false, holdT = null, holdI = null;
+function stopHold(){ clearTimeout(holdT); clearInterval(holdI); }
+// Press and hold an arrow to keep stepping.
+function hold(b, i, dir){
+  b.addEventListener("pointerdown", () => {
+    held = false; stopHold();
+    holdT = setTimeout(() => { held = true; holdI = setInterval(() => { if (b.disabled) stopHold(); else bump(i, dir); }, 130); }, 450);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stopHold));
+}
 function buildPad(){
-  padEl.innerHTML = "";
+  padEl.innerHTML = ""; const L = digits.length;
+  padEl.style.setProperty("--cols", L);
   const mk = (cls, html, label, fn) => {
     const b = document.createElement("button"); b.className = cls; b.innerHTML = html;
     b.setAttribute("aria-label", label); b.addEventListener("click", fn); return b;
   };
-  for (let i = 0; i < 3; i++) padEl.append(mk("step", '<i class="fa-solid fa-chevron-up"></i>', T().up(i + 1), () => bump(i, 1)));
-  for (let i = 0; i < 3; i++){
-    const d = document.createElement("div"); d.className = "digit"; d.id = "d" + i; d.textContent = digits[i]; padEl.append(d);
+  const step = (i, dir, ico) => {
+    const b = mk("step", '<i class="fa-solid ' + ico + '"></i>', dir > 0 ? T().up(i + 1) : T().down(i + 1), () => { if (held){ held = false; return; } bump(i, dir); });
+    b.dataset.col = i; hold(b, i, dir); return b;
+  };
+  for (let i = 0; i < L; i++) padEl.append(step(i, 1, "fa-chevron-up"));
+  for (let i = 0; i < L; i++){
+    const d = document.createElement("div"); d.className = "digit"; d.id = "d" + i; d.dataset.col = i; d.textContent = digits[i]; padEl.append(d);
   }
-  for (let i = 0; i < 3; i++) padEl.append(mk("step", '<i class="fa-solid fa-chevron-down"></i>', T().down(i + 1), () => bump(i, -1)));
+  for (let i = 0; i < L; i++) padEl.append(step(i, -1, "fa-chevron-down"));
   if (lossOn){
     const st = document.createElement("div"); st.className = "status"; st.id = "status"; st.setAttribute("aria-live", "polite"); padEl.append(st);
     padEl.append(mk("submit", '<i class="fa-solid fa-check"></i>', T().submit, submitGuess));
   }
 }
-
-function bump(i, dir){
-  playStepSound(dir);
-  digits[i] = (digits[i] + dir + 10) % 10;   // loops 9→0 and 0→9
-  update();
-  if (digits.join("") === puzzle.secret) showCredits("win", puzzle.secret);
+function bump(i, dir){ setDigit(i, (digits[i] + dir + 10) % 10, dir); }   // loops 9 to 0 and 0 to 9
+function setDigit(i, v, dir){
+  if (locked[i] || lost) return;
+  playStepSound(dir); digits[i] = v; moves++;
+  update(); checkWin();
 }
-
+function checkWin(){
+  if (!solvedNow() || ended) return;
+  ended = true; finishClock(); recordResult(true); confetti(); showCredits("win", puzzle.secret);
+}
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cs = getComputedStyle(document.documentElement);
+  const colors = [cs.getPropertyValue("--accent"), cs.getPropertyValue("--win"), "#ffffff", "#ffd166", "#6ee7b7"];
+  for (let i = 0; i < 70; i++){
+    const p = document.createElement("span"), w = 6 + Math.random() * 6;
+    p.style.cssText = "position:fixed;z-index:60;pointer-events:none;top:-14px;left:" + (Math.random() * 100) + "vw;width:" + w + "px;height:" + (w * 1.6) + "px;border-radius:2px;background:" + colors[i % colors.length];
+    document.body.append(p);
+    p.animate([
+      {transform: "translateY(0) rotate(0deg)"},
+      {transform: "translateY(" + (window.innerHeight + 40) + "px) translateX(" + ((Math.random() - .5) * 160) + "px) rotate(" + (Math.random() * 720) + "deg)"}
+    ], {duration: 1800 + Math.random() * 1800, delay: Math.random() * 500, easing: "cubic-bezier(.3,.5,.5,1)", fill: "backwards"}).onfinish = () => p.remove();
+  }
+}
 function update(){
-  digits.forEach((v, i) => document.getElementById("d" + i).textContent = v);
-  const solved = digits.join("") === puzzle.secret;
+  digits.forEach((v, i) => {
+    const d = document.getElementById("d" + i);
+    d.textContent = v; d.classList.toggle("locked", !!locked[i]); d.classList.toggle("sel", i === sel);
+  });
+  const solved = solvedNow();
   app.classList.toggle("solved", solved);
   bannerEl.hidden = !(solved || lost);
   app.classList.toggle("lost", lost);
   if (solved) bannerEl.textContent = T().win(puzzle.secret);
-  else if (lost) bannerEl.textContent = T().lossBanner(puzzle.secret);
-  padEl.querySelectorAll("button").forEach(b => b.disabled = lost);
+  else if (lost) bannerEl.textContent = lossReason === "time" ? T().timeBanner(puzzle.secret) : T().lossBanner(puzzle.secret);
+  document.getElementById("shareBtn").hidden = !solved;
+  padEl.querySelectorAll("button").forEach(b => b.disabled = lost || !!locked[+b.dataset.col]);
+  const hb = document.getElementById("hintBtn");
+  hb.disabled = lost || solved || hintsLeft <= 0;
+  hb.setAttribute("aria-label", T().hintAria(hintsLeft));
+  document.getElementById("hintBadge").textContent = hintsLeft;
+  // Clue check (optional): tick every clue the current digits would satisfy.
+  document.querySelectorAll(".clue-hint").forEach((h, i) => {
+    const c = puzzle.clues[i];
+    h.classList.toggle("ok", checkOn && keyOf(feedback(digits.join(""), c.num)) === c.key);
+  });
 }
-
 function load(p){
-  puzzle = p; digits = [0, 0, 0]; lost = false; hideCredits();
-  renderClues(); update();
+  puzzle = p; const L = p.secret.length;
+  digits = Array(L).fill(0); lost = false; ended = false; locked = []; moves = 0; hintsUsed = 0; sel = 0;
+  hintsLeft = DIFFS[p.diff || "normal"].hints;
+  marks = p.clues.map(() => Array(L).fill(0)); lossReason = ""; hideCredits();
+  buildPad(); renderClues(); update(); startTimer();
   note.textContent = "";
   const count = solve(puzzle.clues).length;
   console.assert(count === 1, "Puzzle has " + count + " solutions");
   window.scrollTo(0, 0);
 }
-
 document.getElementById("diceBtn").addEventListener("click", e => {
   playDiceSound();
   const b = e.currentTarget; b.classList.add("roll");
   setTimeout(() => b.classList.remove("roll"), 400);
-  load(generatePuzzle()); rollClues();
+  daily = false; syncDaily(); newPuzzle();
 });
 let tipShown = false;
 function setMenu(open){
   menu.hidden = !open;
   document.getElementById("settingsBtn").setAttribute("aria-expanded", String(open));
   if (open && !tipShown){   // flash the Help tooltip once, which also helps on touch screens
-    tipShown = true; const tip = document.querySelector(".tip");
+    tipShown = true; const tip = document.getElementById("helpRow");
     tip.classList.add("tip-show"); setTimeout(() => tip.classList.remove("tip-show"), 2500);
   }
 }
 document.getElementById("settingsBtn").addEventListener("click", () => setMenu(menu.hidden));
-document.getElementById("sampleBtn").addEventListener("click", () => { load(samplePuzzle()); rollClues(); setMenu(false); });
+document.getElementById("sampleBtn").addEventListener("click", () => { daily = false; syncDaily(); load(samplePuzzle()); rollClues(); setMenu(false); });
 document.getElementById("revealBtn").addEventListener("click", () => { note.textContent = T().code(puzzle.secret); });
 document.addEventListener("click", e => {
   if (!menu.hidden && !menu.contains(e.target) && !e.target.closest("#settingsBtn")) setMenu(false);
 });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape"){ hideCredits(); setMenu(false); }
+// Notes: tap a clue digit to cycle: none -> crossed out -> possible -> none.
+cluesEl.addEventListener("click", e => {
+  const b = e.target.closest(".dg"); if (!notesOn || !b || rollTimer) return;
+  const row = [...cluesEl.querySelectorAll(".clue-num")].indexOf(b.parentElement);
+  const pos = [...b.parentElement.children].indexOf(b);
+  const m = marks[row][pos] = (marks[row][pos] + 1) % 3;
+  b.dataset.mark = m; b.setAttribute("aria-label", markLabel(b.textContent, m));
 });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape"){ hideCredits(); setMenu(false); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || !menu.hidden || creditsEl.classList.contains("show")) return;
+  const last = digits.length - 1;
+  let used = true;
+  if (/^[0-9]$/.test(e.key)){ setDigit(sel, +e.key, 1); sel = Math.min(sel + 1, last); }
+  else if (e.key === "ArrowLeft" || e.key === "Backspace") sel = Math.max(sel - 1, 0);
+  else if (e.key === "ArrowRight") sel = Math.min(sel + 1, last);
+  else if (e.key === "ArrowUp") bump(sel, 1);
+  else if (e.key === "ArrowDown") bump(sel, -1);
+  else used = false;
+  if (used){ e.preventDefault(); padEl.classList.add("kb"); update(); }
+});
+
+// ---- Daily puzzle, difficulty, hints, sharing, extra settings ----
+const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function syncDaily(){ document.getElementById("dailyBtn").setAttribute("aria-pressed", String(daily)); }
+function newPuzzle(){
+  if (daily){ const key = todayKey() + "-" + diff, p = generatePuzzle(diff, seeded("ctc-" + key)); p.daily = key; load(p); }
+  else load(generatePuzzle(diff));
+  rollClues();
+}
+document.getElementById("dailyBtn").addEventListener("click", () => { playDiceSound(); daily = true; syncDaily(); newPuzzle(); });
+document.getElementById("diffBtn").addEventListener("click", () => {
+  diff = DIFF_ORDER[(DIFF_ORDER.indexOf(diff) + 1) % DIFF_ORDER.length]; save("ctc-diff", diff);
+  document.getElementById("diffName").textContent = T().diffs[diff]; newPuzzle();
+});
+document.getElementById("checkBtn").addEventListener("click", () => { checkOn = !checkOn; save("ctc-check", checkOn ? "1" : "0"); applyLang(); });
+document.getElementById("clearNotesBtn").addEventListener("click", () => { marks = puzzle.clues.map(() => Array(digits.length).fill(0)); renderClues(); setMenu(false); });
+document.getElementById("statsBtn").addEventListener("click", () => { setMenu(false); showCredits("stats"); });
+
+// Hint: reveal one digit in its place and lock it. With the timer on, each hint costs 15 seconds.
+document.getElementById("hintBtn").addEventListener("click", () => {
+  if (lost || solvedNow() || hintsLeft <= 0) return;
+  const open = digits.map((_, i) => i).filter(i => !locked[i]);
+  const wrong = open.filter(i => digits[i] !== +puzzle.secret[i]);
+  const choices = wrong.length ? wrong : open;
+  if (!choices.length) return;
+  const i = choices[Math.floor(Math.random() * choices.length)];
+  digits[i] = +puzzle.secret[i]; locked[i] = true; hintsLeft--; hintsUsed++;
+  if (timerOn){ remaining = Math.max(1000, remaining - 15000); drawTimer(); }
+  const c = getCtx(); if (c){ tone(c, 0, 880, 0.25, "sine", 0.2); tone(c, 0.12, 1318.5, 0.3, "sine", 0.16); }
+  buzz(30); update(); checkWin();
+});
+
+// Share the result (native share sheet where available, otherwise copy to the clipboard).
+function shareText(){
+  const t = T();
+  return t.title + (puzzle.daily ? " \u00b7 " + puzzle.daily.slice(0, 10) : "") + " (" + t.diffs[puzzle.diff || "normal"] + ")\n\ud83d\udd13 " +
+    fmt(Math.round(elapsed / 1000)) + " \u00b7 " + moves + " " + t.statMoves + (hintsUsed ? " \u00b7 \ud83d\udca1" + hintsUsed : "");
+}
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const text = shareText();
+  try { if (navigator.share){ await navigator.share({text}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+  }
+  bannerEl.textContent = ok ? T().copied : text; setTimeout(update, 1800);
+});
+
+// Swipe up or down on a digit to change it (keeps stepping while you drag).
+let swipe = null;
+padEl.addEventListener("pointerdown", e => { const d = e.target.closest(".digit"); if (d){ swipe = {i: +d.dataset.col, y: e.clientY}; sel = swipe.i; update(); } });
+padEl.addEventListener("pointermove", e => {
+  if (!swipe) return;
+  const dy = e.clientY - swipe.y;
+  if (Math.abs(dy) > 28){ bump(swipe.i, dy < 0 ? 1 : -1); swipe.y = e.clientY; }
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => padEl.addEventListener(ev, () => { swipe = null; }));
 
 buildPad();
 load(samplePuzzle());   // reference puzzle (secret 742) on first load
